@@ -1,0 +1,9 @@
+from datetime import date
+
+from pydantic import BaseModel, Field
+
+class CollectionDraft(BaseModel):
+    title: str
+    amount: int = Field(gt=0)
+    deadline: date | None = None
+    description: str | None = None
