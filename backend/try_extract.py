@@ -9,7 +9,7 @@ samples = [
 for text in samples:
     print("MESSAGE:", text)
     try:
-        print(draft_from_announcement(text).model_dump())
+        for draft in draft_from_announcement(text):
+            print(draft.model_dump())
     except ExtractionError as error:
         print("FAILED:", error)
-    print()

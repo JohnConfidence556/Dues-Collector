@@ -7,3 +7,6 @@ class CollectionDraft(BaseModel):
     amount: int = Field(gt=0)
     deadline: date | None = None
     description: str | None = None
+
+class AnnouncementDrafts(BaseModel):
+    collections: list[CollectionDraft]
