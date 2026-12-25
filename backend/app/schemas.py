@@ -10,3 +10,6 @@ class CollectionDraft(BaseModel):
 
 class AnnouncementDrafts(BaseModel):
     collections: list[CollectionDraft]
+
+class AnnouncementRequest(BaseModel):
+    text: str = Field(min_length=1)
