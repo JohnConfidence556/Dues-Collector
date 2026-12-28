@@ -1,6 +1,6 @@
 from datetime import date
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 class CollectionDraft(BaseModel):
     title: str
@@ -13,3 +13,12 @@ class AnnouncementDrafts(BaseModel):
 
 class AnnouncementRequest(BaseModel):
     text: str = Field(min_length=1)
+
+class CollectionPublic(CollectionDraft):
+    slug: str
+    model_config = ConfigDict(from_attributes=True)
+
+
+class CollectionOut(CollectionPublic):
+    id: int
+    paid_count: int
