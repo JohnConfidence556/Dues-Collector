@@ -3,6 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers import collections
 
+from app import models
+from app.database import Base, engine
+
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(title="Dues Collector API")
 
 app.add_middleware(
