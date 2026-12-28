@@ -45,6 +45,11 @@ class Collection(Base):
     payments: Mapped[list["Payment"]] = relationship(back_populates="collection")
 
 
+    @property
+    def paid_count(self) -> int:
+        return sum(1 for payment in self.payments if payment.status == "paid")
+
+
 class Payment(Base):
     __tablename__ = "payments"
 
